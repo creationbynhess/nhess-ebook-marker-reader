@@ -1,0 +1,24 @@
+node_modules
+dist
+# OCR engine files are copied here by "npm install" (scripts/fetch-ocr-assets.mjs)
+public/ocr
+*.local
+.DS_Store
+# Never commit personal eBooks or backups
+*.epub
+*.pdf
+*.nhessbackup
+*.zip
+!tests/fixtures/*.pdf
+!tests/fixtures/*.epub
+
+# Safety net: never commit secrets or private keys
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+secrets.*
+*.nhessbackup

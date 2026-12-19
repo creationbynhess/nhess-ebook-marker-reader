@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071426" />
+    <meta name="description" content="Your Personal Digital Reading Space. Read. Highlight. Listen. Never Lose Your Place." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NHESS Reader" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>NHESS'S EBOOK MARKER &amp; READER</title>
+  </head>
+  <body>
+    <div id="boot" style="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#10243D 0%,#071426 70%);color:#CBD5E1;font-family:system-ui,sans-serif">
+      <style>@media (prefers-reduced-motion:no-preference){#boot .bt{animation:bootfade .9s ease 1.5s both}}@keyframes bootfade{from{opacity:0;transform:translateY(6px)}}</style>
+      <div style="text-align:center;padding:0 16px">
+        <!-- boot-logo:start -->
+        <span class="logo logo-intro" style="--logo:112px"><svg class="logo-img" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="nhBootBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14304F"/><stop offset="1" stop-color="#071426"/></linearGradient>
+<radialGradient id="nhBootGlow" cx=".5" cy=".28" r=".75"><stop offset="0" stop-color="#2563EB" stop-opacity=".55"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></radialGradient>
+<linearGradient id="nhBootRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93C5FD" stop-opacity=".55"/><stop offset=".5" stop-color="#93C5FD" stop-opacity=".06"/><stop offset="1" stop-color="#60A5FA" stop-opacity=".25"/></linearGradient>
+<linearGradient id="nhBootPageL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6F2"/></linearGradient>
+<linearGradient id="nhBootPageR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3D2E4"/><stop offset="1" stop-color="#E6EEF8"/></linearGradient>
+<linearGradient id="nhBootRibbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93C5FD"/><stop offset=".45" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#nhBootBg)"/><rect class="nh-glow" width="512" height="512" rx="112" fill="url(#nhBootGlow)"/><rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="url(#nhBootRim)" stroke-width="3"/>
+<g transform="translate(0 24)">
+  <g class="nh-stack">
+    <path d="M256 392c-36-28-96-38-150-16V198c54-22 114-12 150 18z" fill="#60A5FA" opacity=".38" transform="translate(0 13)"/>
+    <path d="M256 392c36-28 96-38 150-16V198c-54-22-114-12-150 18z" fill="#60A5FA" opacity=".26" transform="translate(0 13)"/>
+  </g>
+  <g class="nh-pages">
+    <path d="M256 376c-36-28-96-38-150-16V182c54-22 114-12 150 18z" fill="url(#nhBootPageL)"/>
+    <path d="M256 376c36-28 96-38 150-16V182c-54-22-114-12-150 18z" fill="url(#nhBootPageR)"/>
+    <path d="M256 200c-36-28-96-38-150-16M256 200c36-28 96-38 150-16" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round" transform="translate(0 -2)"/>
+    <path d="M256 200v176" stroke="#9FB3CC" stroke-opacity=".55" stroke-width="3"/>
+  </g>
+  <g class="nh-lines">
+    <rect x="132" y="270" width="92" height="9" rx="4.5" fill="#2563EB" opacity=".4" transform="rotate(-5 178 274)"/>
+    <rect x="136" y="296" width="76" height="9" rx="4.5" fill="#2563EB" opacity=".3" transform="rotate(-5 174 300)"/>
+    <rect x="290" y="226" width="92" height="9" rx="4.5" fill="#2563EB" opacity=".35" transform="rotate(5 336 230)"/>
+    <rect x="290" y="252" width="80" height="9" rx="4.5" fill="#2563EB" opacity=".3" transform="rotate(5 330 256)"/>
+    <rect x="290" y="278" width="88" height="9" rx="4.5" fill="#2563EB" opacity=".3" transform="rotate(5 334 282)"/>
+  </g>
+  <g transform="rotate(-5 179 238)"><rect class="nh-marker" x="128" y="226" width="102" height="24" rx="12" fill="#60A5FA" opacity=".9"/></g>
+  <g class="nh-ribbon">
+    <path d="M232 112h48v168l-24-22-24 22z" fill="url(#nhBootRibbon)"/>
+    <path d="M232 112h48v168l-24-22-24 22z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+  </g>
+  <path class="nh-arc nh-arc1" d="M319 114A34 34 0 0 1 319 166" fill="none" stroke="#BFDBFE" stroke-width="13" stroke-linecap="round"/>
+  <path class="nh-arc nh-arc2" d="M343 94A62 62 0 0 1 343 186" fill="none" stroke="#60A5FA" stroke-opacity=".8" stroke-width="13" stroke-linecap="round"/>
+</g></svg><i class="logo-sheen"></i><i class="logo-shine"></i></span>
+        <!-- boot-logo:end -->
+        <div class="bt" style="margin-top:22px;font-size:15px;letter-spacing:.3em;color:#F8FAFC;font-weight:600">NHESS’S</div>
+        <div class="bt" style="margin-top:4px;font-size:10px;letter-spacing:.22em;color:#60A5FA;font-weight:700">EBOOK MARKER &amp; READER</div>
+        <div class="bt" style="margin-top:14px;font-size:12px;color:#94A3B8">Opening your reading space…</div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
