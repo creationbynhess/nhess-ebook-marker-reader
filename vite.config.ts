@@ -11,7 +11,7 @@ import { join, relative, resolve } from 'node:path';
  * To change the repository name, edit REPO_NAME below
  * OR set the environment variable VITE_BASE (the GitHub Actions workflow does this automatically).
  */
-const REPO_NAME = 'nhess-ebook-reader';
+const REPO_NAME = 'nhess-ebook-marker-reader';
 
 /** After the build, list every output file so the service worker can precache the whole app. */
 function swManifest(): Plugin {

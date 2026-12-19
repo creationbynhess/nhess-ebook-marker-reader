@@ -21,7 +21,7 @@ npm run preview    # try the production build locally
 ## 4–7. Put it on GitHub Pages (free)
 
 1. Create a free account at github.com, then click **New repository**. Any name works
-   (for example `nhess-ebook-reader`). Keep it **Public** (free Pages needs that on free accounts).
+   (for example `nhess-ebook-marker-reader`). Keep it **Public** (free Pages needs that on free accounts).
 2. Upload this project:
    - **Easiest:** on the new repository page choose *uploading an existing file* and drag in **everything
      inside this folder** (including the hidden `.github` folder), then *Commit changes*.

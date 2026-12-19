@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check that all project folders were uploaded
+        run: |
+          for f in src/main.tsx public/sw.js public/manifest.webmanifest scripts/fetch-ocr-assets.mjs package.json vite.config.ts; do
+            if [ ! -e "$f" ]; then echo "::error::Missing $f. Upload the whole project: the folders src, public and scripts must be in the repository."; exit 1; fi
+          done
       - uses: actions/setup-node@v4
         with:
           node-version: 22
