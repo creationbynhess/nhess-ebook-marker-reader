@@ -1,0 +1,30 @@
+import { chromium } from 'playwright';
+const D=new URL('./',import.meta.url).pathname; const FX=D+'fx/', SH=D+'shots/';
+const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:1280,height:800},serviceWorkers:'allow'});
+const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push('PAGEERR '+e.message));
+const U='http://localhost:4173/';
+await p.goto(U+'#/library'); await p.waitForTimeout(1500);
+await p.locator('input[type=file]').first().setInputFiles([FX+'alpha.pdf',FX+'gamma.epub']); await p.waitForTimeout(3500);
+const sw=await p.evaluate(async()=>{const r=await navigator.serviceWorker.ready; return {scope:r.scope,active:!!r.active}; }).catch(e=>String(e));
+console.log('SW:',JSON.stringify(sw)); await p.waitForTimeout(2500);
+console.log('caches:',await p.evaluate(async()=>{const n=await caches.keys(); const out={}; for(const k of n){out[k]=(await (await caches.open(k)).keys()).length;} return out;}));
+const man=await p.evaluate(()=>fetch('/manifest.webmanifest').then(r=>r.json())); console.log('manifest:',man.name,'|',man.short_name,'|',man.display,'|',man.start_url,'|icons',man.icons.length);
+// reload under controller then go offline
+await p.reload(); await p.waitForTimeout(1500);
+await ctx.setOffline(true);
+await p.reload(); await p.waitForTimeout(2500);
+console.log('OFFLINE reload title:',await p.title(),'| books:',await p.locator('article.book').count());
+await p.locator('article[aria-label="Alpha Book"] .btn.primary').click(); await p.waitForTimeout(2500);
+console.log('OFFLINE reader:',await p.locator('.rt-title span').innerText(),'| canvas:',await p.locator('canvas').count());
+await p.locator('button[aria-label="Next page"]').click(); await p.waitForTimeout(1000); console.log('OFFLINE next page:',await p.locator('.rt-title span').innerText());
+await p.screenshot({path:SH+'10-offline.png'});
+await ctx.setOffline(false);
+// light theme + mobile
+const m=await b.newContext({viewport:{width:390,height:800},deviceScaleFactor:2,isMobile:true,hasTouch:true}); const mp=await m.newPage();
+await mp.goto(U+'#/library'); await mp.waitForTimeout(1200);
+await mp.locator('input[type=file]').first().setInputFiles([FX+'alpha.pdf',FX+'gamma.epub',FX+'beta.pdf']); await mp.waitForTimeout(3500);
+await mp.goto(U+'#/'); await mp.waitForTimeout(800); await mp.screenshot({path:SH+'11-mobile-home.png'});
+await mp.goto(U+'#/library'); await mp.waitForTimeout(600); await mp.locator('article[aria-label="Alpha Book"] .btn.primary').click(); await mp.waitForTimeout(2200); await mp.screenshot({path:SH+'12-mobile-reader.png'});
+await mp.goto(U+'#/settings'); await mp.waitForTimeout(600); await mp.locator('.seg button:has-text("Light")').first().click(); await mp.waitForTimeout(500);
+await mp.goto(U+'#/'); await mp.waitForTimeout(800); await mp.screenshot({path:SH+'13-mobile-light.png'});
+console.log('ERRORS:',errs.slice(0,6)); await b.close();

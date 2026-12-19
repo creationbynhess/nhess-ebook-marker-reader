@@ -1,0 +1,34 @@
+{
+  "name": "nhess-ebook-marker-reader",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "NHESS'S EBOOK MARKER & READER - local-first PWA eBook reader",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "node scripts/fetch-ocr-assets.mjs",
+    "ocr-assets": "node scripts/fetch-ocr-assets.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pdfjs-dist": "^6.2.108",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tesseract.js": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.6.0",
+    "vite": "^7.0.0"
+  },
+  "optionalDependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/fil": "^1.0.0"
+  }
+}
